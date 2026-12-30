@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin | Bharat News 24</title><link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head>
+<body>
+<header class="site-header"><a class="brand" href="index.html"><span>BHARAT</span> NEWS <b>24</b><small>ADMIN CONTROL PANEL</small></a><a class="admin-link" href="index.html">वेबसाइट देखें</a></header>
+<main class="admin-wrap">
+  <section id="loginBox" class="panel narrow"><h1>एडमिन लॉगिन</h1><p class="muted">केवल अधिकृत एडमिन ही खबर प्रकाशित कर सकता है।</p>
+    <label>ईमेल<input id="email" type="email" placeholder="आपका admin email"></label>
+    <label>पासवर्ड<input id="password" type="password" placeholder="पासवर्ड"></label>
+    <button id="loginBtn" class="btn">लॉगिन करें</button><p id="loginMsg" class="message"></p>
+  </section>
+  <section id="dashboard" class="panel" hidden>
+    <div class="section-head"><h1>न्यूज़ मैनेजमेंट</h1><button id="logoutBtn" class="btn secondary">लॉगआउट</button></div>
+    <form id="newsForm">
+      <input id="newsId" type="hidden">
+      <label>न्यूज़ हेडलाइन *<input id="title" required maxlength="180" placeholder="खबर की हेडलाइन"></label>
+      <label>कैटेगरी *<select id="category"><option>बिहार</option><option>भारत</option><option>दुनिया</option><option>राजनीति</option><option>खेल</option><option>मनोरंजन</option><option>टेक्नोलॉजी</option></select></label>
+      <label>फोटो का URL (वैकल्पिक)<input id="image" type="url" placeholder="https://..."></label>
+      <label>खबर का पूरा विवरण *<textarea id="body" required rows="8" placeholder="अपनी भाषा में सत्यापित खबर लिखें..."></textarea></label>
+      <label class="check"><input id="published" type="checkbox" checked> अभी वेबसाइट पर प्रकाशित करें</label>
+      <div class="actions"><button class="btn" type="submit">खबर सेव करें</button><button class="btn secondary" id="resetBtn" type="button">नई खबर</button></div>
+      <p id="formMsg" class="message"></p>
+    </form>
+    <h2>पहले प्रकाशित खबरें</h2><div id="adminList"></div>
+  </section>
+</main><script src="app.js"></script></body></html>

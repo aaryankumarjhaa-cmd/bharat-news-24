@@ -75,3 +75,41 @@ async function adminLogout() {
   await supabaseClient.auth.signOut();
   window.location.href = "admin.html";
 }
+// Login button
+const loginButton = document.getElementById("loginBtn");
+
+if (loginButton) {
+  loginButton.addEventListener("click", async function () {
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const msg = document.getElementById("loginMsg");
+
+    if (!email || !password) {
+      msg.textContent = "ईमेल और पासवर्ड भरें।";
+      return;
+    }
+
+    loginButton.disabled = true;
+    msg.textContent = "लॉगिन हो रहा है...";
+
+    try {
+      const result = await adminLogin(email, password);
+
+      if (result && result.user) {
+        document.getElementById("loginBox").hidden = true;
+        document.getElementById("dashboard").hidden = false;
+      }
+    } catch (error) {
+      msg.textContent = "लॉगिन में समस्या हुई।";
+    }
+
+    loginButton.disabled = false;
+  });
+}
+
+// Logout button
+const logoutButton = document.getElementById("logoutBtn");
+
+if (logoutButton) {
+  logoutButton.addEventListener("click", adminLogout);
+}

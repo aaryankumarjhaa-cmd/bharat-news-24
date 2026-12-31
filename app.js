@@ -113,3 +113,17 @@ const logoutButton = document.getElementById("logoutBtn");
 if (logoutButton) {
   logoutButton.addEventListener("click", adminLogout);
 }
+const newsForm = document.getElementById("newsForm");
+
+if (newsForm) {
+  newsForm.addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const title = document.getElementById("title").value.trim();
+    const content = document.getElementById("body").value.trim();
+    const category = document.getElementById("category").value;
+    const image = document.getElementById("image").value.trim();
+
+    await addNews(title, content, category, image);
+  });
+}

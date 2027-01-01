@@ -146,3 +146,18 @@ document.addEventListener("DOMContentLoaded", function() {
     });
   }
 });
+async function showAdminNews() {
+  const list = document.getElementById("adminNewsList");
+  if (!list) return;
+
+  const news = await loadNews();
+  list.innerHTML = "";
+
+  news.forEach(item => {
+    const div = document.createElement("div");
+    div.innerHTML = `<h3>${item.title}</h3><p>${item.content}</p>`;
+    list.appendChild(div);
+  });
+}
+
+document.addEventListener("DOMContentLoaded", showAdminNews);

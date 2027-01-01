@@ -155,7 +155,11 @@ async function showAdminNews() {
 
   news.forEach(item => {
     const div = document.createElement("div");
-    div.innerHTML = `<h3>${item.title}</h3><p>${item.content}</p>`;
+    div.innerHTML = `
+  <h3>${item.title}</h3>
+  <p>${item.content}</p>
+  <button onclick="deleteNews(${item.id})">हटाएँ</button>
+`;
     list.appendChild(div);
   });
 }

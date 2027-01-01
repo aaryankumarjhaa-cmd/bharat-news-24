@@ -147,7 +147,7 @@ document.addEventListener("DOMContentLoaded", function() {
   }
 });
 async function showAdminNews() {
-  const list = document.getElementById("adminNewsList");
+  const list = document.getElementById("adminList");
   if (!list) return;
 
   const news = await loadNews();

@@ -127,3 +127,22 @@ if (newsForm) {
     await addNews(title, content, category, image);
   });
 }
+document.addEventListener("DOMContentLoaded", function() {
+  if (document.getElementById("newsGrid")) {
+    loadNews().then(news => {
+      const grid = document.getElementById("newsGrid");
+      grid.innerHTML = "";
+
+      news.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "news-card";
+        card.innerHTML = `
+          <h3>${item.title}</h3>
+          <p>${item.content}</p>
+          <small>${item.category}</small>
+        `;
+        grid.appendChild(card);
+      });
+    });
+  }
+});
